@@ -1,0 +1,27 @@
+import pygame
+import datetime
+import time
+
+def set_alarm(alarm_time):
+    print(f"Alarm set for {alarm_time}")
+    music_file="music.mp3"
+
+    running=True
+
+    while running:
+        current_time=datetime.datetime.now().strftime("%H:%M:%S")
+        print(current_time)
+        time.sleep(1)
+        if current_time == alarm_time:
+            print("Wake Up!!!!!")
+            pygame.mixer.init()
+            pygame.mixer.music.load(music_file)
+            pygame.mixer.music.play()
+
+            while pygame.mixer.music.get_busy():
+                time.sleep(1)
+            running=False
+
+if __name__=="__main__":
+    alarm_time = input("Enter the alarm time(HH:MM:SS): ")
+    set_alarm(alarm_time)
